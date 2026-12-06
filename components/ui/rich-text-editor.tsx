@@ -10,8 +10,7 @@ import {
   RiListUnordered,
 } from "@remixicon/react"
 import Placeholder from "@tiptap/extension-placeholder"
-import type { AnyExtension } from "@tiptap/core"
-import { EditorContent, useEditor } from "@tiptap/react"
+import { EditorContent, useEditor, type UseEditorOptions } from "@tiptap/react"
 import StarterKit from "@tiptap/starter-kit"
 
 import { cn } from "@/lib/utils"
@@ -44,6 +43,9 @@ export function RichTextDisplay({ content, className }: RichTextDisplayProps) {
   )
 }
 
+// Derived from useEditor so the type follows whichever @tiptap/core copy @tiptap/react resolves
+type EditorExtension = NonNullable<UseEditorOptions["extensions"]>[number]
+
 // Composant éditeur
 export function RichTextEditor({
   content,
@@ -57,10 +59,10 @@ export function RichTextEditor({
         heading: {
           levels: [1, 2],
         },
-      }) as unknown as AnyExtension,
+      }) as unknown as EditorExtension,
       Placeholder.configure({
         placeholder,
-      }) as unknown as AnyExtension,
+      }) as unknown as EditorExtension,
     ],
     content,
     onUpdate: ({ editor }) => {
