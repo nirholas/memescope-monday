@@ -127,7 +127,6 @@
     "recharts": "^2.15.4",
     "remark-frontmatter": "^5.0.0",
     "remark-gfm": "^4.0.1",
-    "remark-mdx-frontmatter": "^5.2.0",
     "remixicon": "^4.9.1",
     "remixicon-react": "^1.0.0",
     "resend": "^4.8.0",
@@ -162,8 +161,15 @@
   },
   "overrides": {
     "@coinbase/cdp-sdk": "1.45.0",
+    "@effect/platform": "^0.97.1",
+    "@hono/node-server": "^2.1.3",
+    "effect": "^3.22.1",
+    "esbuild": "^0.28.2",
     "postcss": "^8.5.34",
+    "postcss-selector-parser": "^6.1.5",
     "prismjs": "^1.30.0",
+    "sharp": "^0.35.5",
+    "uuid": "^11.1.1",
     "ws": "^8.23.1"
   }
 }
