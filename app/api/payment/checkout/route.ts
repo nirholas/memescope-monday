@@ -71,6 +71,7 @@ export async function POST(request: Request) {
     const baseUrl = process.env.NEXT_PUBLIC_URL || "http://localhost:3000"
 
     const checkoutSession = await stripe.checkout.sessions.create({
+      allowed_payment_method_types: ["card"],
       line_items: [
         {
           price_data: {
