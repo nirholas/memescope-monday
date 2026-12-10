@@ -6,15 +6,13 @@ import { endOfDay, startOfDay } from "date-fns"
 import { and, eq, gte, lt } from "drizzle-orm"
 
 import { sendLaunchReminderEmail } from "@/lib/transactional-emails"
+import { isBearerAuthorized } from "@/lib/bearer-auth"
 
 const API_KEY = process.env.CRON_API_KEY
 
 export async function GET(request: NextRequest) {
   try {
-    const authHeader = request.headers.get("authorization")
-    const providedKey = authHeader?.replace("Bearer ", "")
-
-    if (!API_KEY || providedKey !== API_KEY) {
+    if (!isBearerAuthorized(request.headers.get("authorization"), API_KEY)) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
     }
 

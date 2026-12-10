@@ -12,6 +12,7 @@
     "db:studio": "drizzle-kit studio",
     "dev": "next dev --turbopack",
     "lint": "next lint",
+    "test": "node --test tests/*.test.ts",
     "start": "next start",
     "update-launches": "bash ./scripts/update-launches.sh",
     "migrations:listen": "bun run scripts/pumpfun-migration-listener.ts",

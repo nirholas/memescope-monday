@@ -5,16 +5,14 @@ import { project } from "@/drizzle/db/schema"
 import { and, eq, isNotNull, isNull, lt, or, sql } from "drizzle-orm"
 
 import { enrichCoinData } from "@/lib/coin-data"
+import { isBearerAuthorized } from "@/lib/bearer-auth"
 
 const API_KEY = process.env.CRON_API_KEY
 const BATCH_SIZE = 20
 
 export async function GET(request: NextRequest) {
   try {
-    const authHeader = request.headers.get("authorization")
-    const providedKey = authHeader?.replace("Bearer ", "")
-
-    if (!API_KEY || providedKey !== API_KEY) {
+    if (!isBearerAuthorized(request.headers.get("authorization"), API_KEY)) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
     }
 

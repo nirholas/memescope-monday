@@ -17,6 +17,7 @@ import { getPumpFunCoin, getPumpFunGraduatedCoins } from "@/lib/coin-data/pumpfu
 import { enrichCoinData } from "@/lib/coin-data/enrichment"
 import { notifyXNewCoin } from "@/lib/x-notification"
 import { generateUniqueSlug } from "@/lib/slug"
+import { isBearerAuthorized } from "@/lib/bearer-auth"
 
 // Vercel cron sends CRON_SECRET; also support legacy CRON_API_KEY
 const CRON_SECRET = process.env.CRON_SECRET
@@ -311,11 +312,9 @@ async function listCoin(
 export async function GET(request: NextRequest) {
   try {
     // Auth: Vercel cron sends CRON_SECRET; also accept legacy CRON_API_KEY
-    const authHeader = request.headers.get("authorization")
-    const providedKey = authHeader?.replace("Bearer ", "")
     const validKey = CRON_SECRET || CRON_API_KEY
 
-    if (!validKey || providedKey !== validKey) {
+    if (!isBearerAuthorized(request.headers.get("authorization"), validKey)) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
     }
 

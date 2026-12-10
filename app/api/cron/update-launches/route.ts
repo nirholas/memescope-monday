@@ -4,17 +4,14 @@ import { db } from "@/drizzle/db"
 import { launchStatus, project, upvote } from "@/drizzle/db/schema"
 import { endOfDay, startOfDay, subDays, subHours } from "date-fns"
 import { and, count, desc, eq, gte, inArray, lt, lte } from "drizzle-orm"
+import { isBearerAuthorized } from "@/lib/bearer-auth"
 
 // Clé API pour sécuriser l'endpoint
 const API_KEY = process.env.CRON_API_KEY
 
 export async function GET(request: NextRequest) {
   try {
-    // Vérification de la clé API
-    const authHeader = request.headers.get("authorization")
-    const providedKey = authHeader?.replace("Bearer ", "")
-
-    if (!API_KEY || providedKey !== API_KEY) {
+    if (!isBearerAuthorized(request.headers.get("authorization"), API_KEY)) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
     }
 

@@ -15,6 +15,7 @@ import { LAUNCH_SETTINGS } from "@/lib/constants"
 import { notifyXNewCoin } from "@/lib/x-notification"
 import { checkRateLimit } from "@/lib/rate-limit"
 import { generateUniqueSlug } from "@/lib/slug"
+import { isBearerAuthorized } from "@/lib/bearer-auth"
 
 // ---------------------------------------------------------------------------
 // Validation
@@ -69,21 +70,7 @@ const submitProjectSchema = z.object({
 // ---------------------------------------------------------------------------
 
 function authenticateApiKey(request: NextRequest): boolean {
-  const apiKey = process.env.SUBMIT_API_KEY
-  if (!apiKey) return false
-
-  const authHeader = request.headers.get("authorization")
-  if (!authHeader?.startsWith("Bearer ")) return false
-
-  // Constant-time comparison to prevent timing attacks
-  const provided = authHeader.slice(7)
-  if (provided.length !== apiKey.length) return false
-
-  let mismatch = 0
-  for (let i = 0; i < apiKey.length; i++) {
-    mismatch |= apiKey.charCodeAt(i) ^ provided.charCodeAt(i)
-  }
-  return mismatch === 0
+  return isBearerAuthorized(request.headers.get("authorization"), process.env.SUBMIT_API_KEY)
 }
 
 // ---------------------------------------------------------------------------
