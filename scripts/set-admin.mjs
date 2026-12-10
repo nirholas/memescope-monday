@@ -28,7 +28,12 @@ function sslOptions(connectionString) {
 // and the TLS policy above is the only one that applies.
 const connectionString = url.replace(/([?&])sslmode=[^&#]*&?/g, "$1").replace(/[?&]$/, "");
 
-const pool = new pg.Pool({ connectionString, ssl: sslOptions(url) });
+const ssl = sslOptions(url);
+if (ssl && !ssl.rejectUnauthorized) {
+  console.warn("sslmode=no-verify: the Postgres server certificate is NOT being verified. Set DATABASE_CA_CERT or drop no-verify for anything but local testing.");
+}
+
+const pool = new pg.Pool({ connectionString, ssl });
 try {
   const res = await pool.query(`UPDATE "user" SET role = 'admin' WHERE email = $1`, [email]);
   if (res.rowCount === 0) {
