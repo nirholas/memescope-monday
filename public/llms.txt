@@ -5,9 +5,8 @@
 
 ## Links
 
-- Homepage: https://memescopemonday.com
 - Repository: https://github.com/nirholas/memescope-monday
-- Full context: https://memescopemonday.com/llms-full.txt
+- Documentation: https://github.com/nirholas/memescope-monday#readme
 
 ## What Users Can Do
 
@@ -38,4 +37,4 @@ REST endpoints at `/api/*`. Coin data enriched from PumpFun, DexScreener, CoinGe
 
 ## MCP Server
 
-Model Context Protocol server with 14 tools for AI agent integration. Run with `bun run mcp`. Tools include: list_projects, get_project, search_projects, lookup_token, get_coin_detail, get_trending_tokens, get_platform_stats, get_leaderboard, and more.
+Model Context Protocol server with 15 tools for AI agent integration. Run with `bun run mcp`. Tools include: list_projects, get_project, search_projects, lookup_token, get_coin_detail, get_trending_tokens, get_platform_stats, get_leaderboard, get_launch_availability, list_categories, search_pumpfun, get_dexscreener_pairs, list_sponsorships and more.

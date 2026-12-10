@@ -15,16 +15,24 @@ Clone the repository and run its checks to confirm everything works on your mach
 ```bash
 git clone https://github.com/nirholas/memescope-monday.git
 cd memescope-monday
+bun install
+cp .env.example .env.local   # set DATABASE_URL, BETTER_AUTH_SECRET, BETTER_AUTH_URL, NEXT_PUBLIC_URL
+bun run db:migrate
+bun run dev                  # http://localhost:3000
 ```
+
+The project uses [Bun](https://bun.sh) (the lockfile is `bun.lockb`) and needs a PostgreSQL database.
 
 Available commands:
 
 | Command | Runs |
 |---|---|
-| `npm run build` | `NODE_OPTIONS='--max-old-space-size=8192' next build` |
-| `npm run dev` | `next dev --turbopack` |
-| `npm run lint` | `next lint` |
-| `npm run start` | `next start` |
+| `bun run build` | `NODE_OPTIONS='--max-old-space-size=8192' next build` |
+| `bun run dev` | `next dev --turbopack` |
+| `bun run lint` | `next lint` |
+| `bun run start` | `next start` |
+| `bun run test` | `node --test tests/*.test.ts` |
+| `bun run mcp` | `bun run mcp/server.ts` (stdio MCP server) |
 
 ## Next steps
 

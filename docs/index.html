@@ -1,11 +1,22 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>memescope-monday documentation</title>
-<meta name="description" content="The community-driven memecoin directory. Every Monday at 10 AM UTC, the community votes together on the best memecoin plays across Solana, Base, and BNB Chain. Submit your picks, u">
-<meta property="og:title" content="memescope-monday documentation">
-<meta property="og:description" content="The community-driven memecoin directory. Every Monday at 10 AM UTC, the community votes together on the best memecoin plays across Solana, Base, and BNB Chain. Submit your picks, u">
+<title>Memescope Monday: community memecoin directory with an MCP server</title>
+<meta name="description" content="Memescope Monday is a community memecoin directory built with Next.js: submit and upvote picks across Solana, Base, BNB Chain and Ethereum, with live market data and a 15-tool MCP server. Documentation and setup guide.">
+<link rel="canonical" href="http://monday.directory/">
+<meta property="og:title" content="Memescope Monday: community memecoin directory with an MCP server">
+<meta property="og:description" content="Memescope Monday is a community memecoin directory built with Next.js: submit and upvote picks across Solana, Base, BNB Chain and Ethereum, with live market data and a 15-tool MCP server. Documentation and setup guide.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="http://monday.directory/">
+<meta property="og:site_name" content="Memescope Monday">
+<meta property="og:image" content="https://raw.githubusercontent.com/nirholas/memescope-monday/main/public/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Memescope Monday: community memecoin directory with an MCP server">
+<meta name="twitter:description" content="Memescope Monday is a community memecoin directory built with Next.js: submit and upvote picks across Solana, Base, BNB Chain and Ethereum, with live market data and a 15-tool MCP server. Documentation and setup guide.">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/nirholas/memescope-monday/main/public/og.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Memescope Monday","description":"Community memecoin directory built with Next.js, React 19 and PostgreSQL, with live market data and a stdio MCP server.","codeRepository":"https://github.com/nirholas/memescope-monday","programmingLanguage":"TypeScript","url":"http://monday.directory/","author":{"@type":"Person","name":"nirholas","url":"https://github.com/nirholas"}}
+</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='13' font-size='13'>&#128230;</text></svg>">
 <style>
 *,*::before,*::after{box-sizing:border-box}
@@ -69,7 +80,7 @@ footer.site{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mut
 <div class="wrap">
 <section class="hero" style="border:0">
   <span class="eyebrow">nirholas / memescope-monday</span>
-  <h1>memescope-monday</h1>
+  <h1>Memescope Monday</h1>
   <p class="lede">The community-driven memecoin directory. Every Monday at 10 AM UTC, the community votes together on the best memecoin plays across Solana, Base, and BNB Chain. Submit your picks, upvote the best, ride together.</p>
   <div class="badges"><span class="badge">v0.1.0</span><span class="badge">SEE LICENSE IN LICENSE</span><span class="badge">TypeScript</span></div>
   <div class="cta">
@@ -79,13 +90,18 @@ footer.site{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mut
   <div class="install"><code>git clone https://github.com/nirholas/memescope-monday.git</code><button class="copy" type="button">Copy</button></div>
 </section>
 
-<section id="features"><h2 class="sec">What it does</h2><p class="sub">Capabilities documented in this repository.</p><div class="grid"><div class="card"><h3>Features</h3><p>See the <a href="https://github.com/nirholas/memescope-monday#readme">full documentation</a> for details.</p></div><div class="card"><h3>Core</h3><p>See the <a href="https://github.com/nirholas/memescope-monday#readme">full documentation</a> for details.</p></div><div class="card"><h3>Market Data Multi-API</h3><p>See the <a href="https://github.com/nirholas/memescope-monday#readme">full documentation</a> for details.</p></div><div class="card"><h3>Safety &amp; Analysis</h3><p>See the <a href="https://github.com/nirholas/memescope-monday#readme">full documentation</a> for details.</p></div><div class="card"><h3>Platform</h3><p>See the <a href="https://github.com/nirholas/memescope-monday#readme">full documentation</a> for details.</p></div><div class="card"><h3>Environment Variables</h3><p>See the <a href="https://github.com/nirholas/memescope-monday#readme">full documentation</a> for details.</p></div></div></section>
+<section id="features"><h2 class="sec">What it does</h2><p class="sub">Capabilities documented in this repository.</p><div class="grid"><div class="card"><h3>Weekly voting</h3><p>Submit picks by contract address or a PumpFun, DexScreener or Solscan URL. Upvote them and follow daily, yesterday and monthly leaderboards. Voting opens Mondays at 10 AM UTC.</p></div><div class="card"><h3>Live coin pages</h3><p>Market data from PumpFun, DexScreener, CoinGecko, CoinMarketCap, CryptoPanic, Helius and Etherscan, with a letter Safety Score from A to F.</p></div><div class="card"><h3>MCP server</h3><p>A stdio Model Context Protocol server with 15 tools (<code>bun run mcp</code>) lets an AI agent list projects, read leaderboards and look up tokens.</p></div><div class="card"><h3>Chains</h3><p>Solana, Base, BNB Chain and Ethereum.</p></div></div></section>
 
 <section id="start">
   <h2 class="sec">Get started</h2>
   <p class="sub">Install it, then run your first command.</p>
-  <pre><code>git clone https://github.com/nirholas/memescope-monday.git</code></pre>
-  <table><thead><tr><th>Command</th><th>Runs</th></tr></thead><tbody><tr><td><code>npm run build</code></td><td><code>NODE_OPTIONS=&#x27;--max-old-space-size=8192&#x27; next build</code></td></tr><tr><td><code>npm run dev</code></td><td><code>next dev --turbopack</code></td></tr><tr><td><code>npm run lint</code></td><td><code>next lint</code></td></tr><tr><td><code>npm run start</code></td><td><code>next start</code></td></tr></tbody></table>
+  <pre><code>git clone https://github.com/nirholas/memescope-monday.git
+cd memescope-monday
+bun install
+cp .env.example .env.local
+bun run db:migrate
+bun run dev</code></pre>
+  <table><thead><tr><th>Command</th><th>Runs</th></tr></thead><tbody><tr><td><code>bun run build</code></td><td><code>NODE_OPTIONS=&#x27;--max-old-space-size=8192&#x27; next build</code></td></tr><tr><td><code>bun run dev</code></td><td><code>next dev --turbopack</code></td></tr><tr><td><code>bun run lint</code></td><td><code>next lint</code></td></tr><tr><td><code>bun run start</code></td><td><code>next start</code></td></tr><tr><td><code>bun run test</code></td><td><code>node --test tests/*.test.ts</code></td></tr><tr><td><code>bun run mcp</code></td><td><code>bun run mcp/server.ts</code></td></tr></tbody></table>
   <p><a href="./getting-started.md">Read the full getting started guide</a></p>
 </section>
 

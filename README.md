@@ -3,16 +3,23 @@
 </p>
 
 <p align="center">
-  <a href="https://nextjs.org"><img src="https://img.shields.io/badge/Next.js-15-black?logo=next.js" alt="Next.js"/></a>
-  <a href="https://reactjs.org"><img src="https://img.shields.io/badge/React-19-blue?logo=react" alt="React"/></a>
-  <a href="https://www.typescriptlang.org"><img src="https://img.shields.io/badge/TypeScript-5.8-blue?logo=typescript" alt="TypeScript"/></a>
+  <img src="public/images/banner.svg" alt="Memescope Monday" width="900"/>
 </p>
 
-<p align="center">
-  <strong>The community-driven memecoin directory.</strong><br/>
-  Every Monday at 10 AM UTC, the community votes together on the best memecoin plays across Solana, Base, and BNB Chain.<br/>
-  Submit your picks, upvote the best, ride together.
-</p>
+# Memescope Monday
+
+Memescope Monday is a community memecoin directory built with Next.js, React 19 and PostgreSQL where people submit memecoin picks, upvote them and follow live market data. Every Monday at 10 AM UTC the community votes together on the best plays across Solana, Base, BNB Chain and Ethereum. It also ships a stdio MCP server with 15 tools, so an AI agent can query the directory and look up tokens.
+
+This repository is proprietary (see [LICENSE](LICENSE)). There is no public deployment right now. You run it yourself from a clone:
+
+```bash
+git clone https://github.com/nirholas/memescope-monday.git
+cd memescope-monday
+bun install
+cp .env.example .env.local   # set DATABASE_URL, BETTER_AUTH_SECRET and the other required values
+bun run db:migrate
+bun run dev                  # http://localhost:3000
+```
 
 ---
 
@@ -20,40 +27,40 @@
 
 ### Core
 
-- **Coin Discovery** — Browse and discover memecoin picks submitted by the community
-- **Upvoting** — Vote on the best plays; daily winners get highlighted
-- **Rich Coin Pages** — Live market data, DexScreener charts, buy/sell ratios, PumpFun bonding curve status
-- **Multi-Chain** — Solana (PumpFun), Base, and BNB Chain support
-- **Submit Picks** — Share your memecoin finds with the community
-- **Comments** — Discuss plays with other traders
-- **Leaderboards** — Today's top picks, yesterday's winners, best of month
-- **Launch Countdown** — Live countdown to 10 AM UTC every Monday
+- **Coin Discovery**: Browse and discover memecoin picks submitted by the community
+- **Upvoting**: Vote on the best plays; daily winners get highlighted
+- **Rich Coin Pages**: Live market data, DexScreener charts, buy/sell ratios, PumpFun bonding curve status
+- **Multi-Chain**: Solana (PumpFun), Base, BNB Chain and Ethereum
+- **Submit Picks**: Share your memecoin finds with the community
+- **Comments**: Discuss plays with other traders
+- **Leaderboards**: Today's top picks, yesterday's winners, best of month
+- **Launch Countdown**: Live countdown to 10 AM UTC every Monday
 
 ### Market Data (Multi-API)
 
-- **PumpFun** — Bonding curve status, reply count, creator info, ATH market cap
-- **DexScreener** — Live price, volume, liquidity, buy/sell txns, embedded charts
-- **CoinGecko** — Historical data, price changes, market cap, FDV
-- **CoinMarketCap** — Additional market data and rankings
-- **CryptoPanic** — Aggregated crypto news with sentiment
-- **Helius** — Solana token metadata and on-chain data
-- **Etherscan** — ERC-20 holder counts
+- **PumpFun**: Bonding curve status, reply count, creator info, ATH market cap
+- **DexScreener**: Live price, volume, liquidity, buy/sell txns, embedded charts
+- **CoinGecko**: Historical data, price changes, market cap, FDV
+- **CoinMarketCap**: Additional market data and rankings
+- **CryptoPanic**: Aggregated crypto news with sentiment
+- **Helius**: Solana token metadata and on-chain data
+- **Etherscan**: ERC-20 holder counts
 
 ### Safety & Analysis
 
-- **Safety Score (A-F)** — Algorithmic risk assessment based on liquidity, trading activity, buy/sell ratio, pair age, and community votes
-- **Social Buzz Score** — Hype indicator (Dead / Low / Moderate / Hot / Viral)
-- **News Feed** — Per-coin news with sentiment analysis
+- **Safety Score (A-F)**: Algorithmic risk assessment based on liquidity, trading activity, buy/sell ratio, pair age, and community votes
+- **Social Buzz Score**: Hype indicator (Dead / Low / Moderate / Hot / Viral)
+- **News Feed**: Per-coin news with sentiment analysis
 
 ### Platform
 
-- **Auth** — Email/password + Google + GitHub sign-in (Better Auth)
-- **Admin Panel** — Manage submissions and users
-- **Stripe Payments** — Premium launch slots (Expedited Review, Trending Placement)
-- **Rate Limiting** — Redis-based anti-spam on votes, comments, and API
-- **Discord Notifications** — New submissions and winner announcements
-- **Email Notifications** — Transactional emails via Resend
-- **Dark/Light Theme** — Full theme support
+- **Auth**: Email/password + Google + GitHub sign-in (Better Auth)
+- **Admin Panel**: Manage submissions and users
+- **Stripe Payments**: Premium launch slots (Expedited Review, Trending Placement)
+- **Rate Limiting**: Redis-based anti-spam on votes, comments, and API
+- **Discord Notifications**: New submissions and winner announcements
+- **Email Notifications**: Transactional emails via Resend
+- **Dark/Light Theme**: Full theme support
 
 ## Quick Start
 
@@ -126,7 +133,7 @@ See [.env.example](.env.example) for the full list.
 | Layer          | Technology                          |
 | -------------- | ----------------------------------- |
 | Framework      | Next.js 15 + React 19               |
-| Language       | TypeScript 5.8                      |
+| Language       | TypeScript 5.9                      |
 | Styling        | Tailwind CSS + shadcn/ui            |
 | Database       | PostgreSQL + Drizzle ORM            |
 | Auth           | Better Auth (email, Google, GitHub) |
@@ -245,6 +252,40 @@ the rest of the required variables are needed at runtime, not at build time.
 (`/api/cron/auto-list-migrations`, `enrich-coins`, `update-launches`,
 `send-ongoing-reminders`, `send-winner-notifications`). On a host without
 Vercel Cron, wire those paths to an equivalent scheduler.
+
+## FAQ
+
+### What is Memescope Monday?
+
+A Next.js app and directory where people submit memecoin picks by contract address or a PumpFun, DexScreener or Solscan URL, upvote them, and compare them on daily, yesterday and monthly leaderboards. Every Monday at 10 AM UTC the community votes together.
+
+### Which chains does it cover?
+
+Solana (including PumpFun bonding-curve data), Base, BNB Chain and Ethereum. Solana coins get the deepest data (PumpFun, Helius). EVM coins use DexScreener, CoinGecko and Etherscan.
+
+### Is there a hosted version I can use?
+
+Not right now. There is no public deployment while hosting is being migrated, so you run it from a clone with Bun and a PostgreSQL database (see [Quick Start](#quick-start)).
+
+### How does the Safety Score work?
+
+It is a letter grade from A to F computed from liquidity, trading activity, the buy/sell ratio, pair age and community votes. A Social Buzz Score (Dead, Low, Moderate, Hot, Viral) sits beside it. Both are heuristics shown on each coin page, not financial advice.
+
+### Does it have an MCP server?
+
+Yes. `bun run mcp` starts a stdio Model Context Protocol server (`mcp/server.ts`) with 15 tools: `list_projects`, `get_project`, `search_projects`, `list_categories`, `get_platform_stats`, `get_top_voted`, `get_launch_availability`, `lookup_token`, `get_coin_detail`, `get_trending_tokens`, `search_pumpfun`, `get_dexscreener_pairs`, `list_users`, `list_sponsorships` and `get_leaderboard`. It reads the app's database, so `DATABASE_URL` must point at a migrated PostgreSQL. To register it in Claude Code, run `claude mcp add memescope-monday -- bun run mcp` from inside the clone. The repo also ships a Claude Code plugin (`.claude-plugin/marketplace.json`) with a query skill.
+
+### What does a paid launch slot cost?
+
+The pricing constants in `lib/constants.ts` are Expedited Review $19, Trending Placement $49 and a $59 bundle of both. Payments go through Stripe.
+
+### Which API keys do I need?
+
+Only the four variables in the Required table above to boot. The market-data keys (Helius, CoinMarketCap, CoinGecko, CryptoPanic, Etherscan) and the service keys (Stripe, Resend, Redis, Discord, Turnstile) are optional, and the feature behind a missing key is skipped. `.env.example` lists them all.
+
+### Can I use the code in my own project?
+
+No. The [LICENSE](LICENSE) is all rights reserved: no use, copying, modification or distribution without written permission from the copyright owner. The project is built on top of the open-source [Open-Launch](https://github.com/openlaunch-org/Open-Launch).
 
 ## Credits
 

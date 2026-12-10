@@ -1,0 +1,14 @@
+# Memescope Monday
+
+> Memescope Monday is a community memecoin directory built with Next.js, React 19 and PostgreSQL. People submit picks, upvote them and follow live market data across Solana, Base, BNB Chain and Ethereum. It includes a stdio MCP server with 15 tools. The code is proprietary (all rights reserved); there is no public deployment at the moment.
+
+## Docs
+
+- [README](https://github.com/nirholas/memescope-monday#readme): features, setup, environment variables, FAQ
+- [Getting started](http://monday.directory/getting-started.md): install with Bun, migrate the database, run the dev server
+- [Examples](http://monday.directory/examples.md): setup and project layout snippets
+
+## Source
+
+- [Repository](https://github.com/nirholas/memescope-monday)
+- [MCP server](https://github.com/nirholas/memescope-monday/blob/main/mcp/server.ts)

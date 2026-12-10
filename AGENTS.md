@@ -6,10 +6,10 @@ Operating notes for AI coding agents (Claude Code, Codex, Cursor, Copilot and ot
 
 The community directory for Memescope Monday.
 
-- Homepage: https://monday.directory
+- Docs site: http://monday.directory/ (GitHub Pages from `docs/`, HTTP only until its certificate is issued)
 - Source: https://github.com/nirholas/memescope-monday
 - Primary language: TypeScript
-- License: Other (see the LICENSE file)
+- License: all rights reserved (see the LICENSE file)
 
 ## Repository layout
 
@@ -44,8 +44,11 @@ bun install
 | start | `bun start` |
 | build | `bun run build` |
 | lint | `bun run lint` |
+| test | `bun run test` (`node --test tests/*.test.ts`, needs Node 22.20 or later or Node 24 to run TypeScript directly) |
+| db migrate | `bun run db:migrate` |
+| mcp server | `bun run mcp` (stdio, 15 tools, needs `DATABASE_URL`) |
 
-Run the test and lint commands above before you consider a change finished. If a command fails on code you did not touch, say so in your report instead of silently skipping it.
+Run the test, lint and build commands above before you consider a change finished. If a command fails on code you did not touch, say so in your report instead of silently skipping it.
 
 ## Conventions
 

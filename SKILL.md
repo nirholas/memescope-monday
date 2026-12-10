@@ -11,10 +11,10 @@ description: "Machine-readable project skill file for Memescope Monday — a com
 ## Identity
 
 - **Name**: Memescope Monday
-- **URL**: https://memescopemonday.com
+- **URL**: none (no public deployment at the moment; run it from a clone)
 - **Repository**: https://github.com/nirholas/memescope-monday
 - **Type**: Web application — community-driven memecoin discovery and voting platform
-- **License**: See [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
+- **License**: All rights reserved, see [LICENSE](LICENSE)
 
 ## What This Project Does
 
@@ -32,7 +32,7 @@ Every Monday at 10 AM UTC, the community votes on the best memecoin picks across
 | Layer          | Technology                                    |
 |----------------|-----------------------------------------------|
 | Framework      | Next.js 15 (App Router, Turbopack) + React 19 |
-| Language       | TypeScript 5.8                                |
+| Language       | TypeScript 5.9                                |
 | Styling        | Tailwind CSS 4 + shadcn/ui (Radix primitives) |
 | Database       | PostgreSQL + Drizzle ORM                      |
 | Auth           | Better Auth (email/password, Google, GitHub)  |
