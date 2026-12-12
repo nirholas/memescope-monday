@@ -1,0 +1,39 @@
+# memescope-monday
+
+> A community memecoin directory built with Next.js, React 19 and PostgreSQL: submit picks, upvote them and follow live market data across Solana, Base, BNB Chain and Ethereum, with a 15-tool stdio MCP server.
+
+memescope-monday shows rich coin pages (data from PumpFun, DexScreener, CoinGecko, CoinMarketCap, CryptoPanic, Helius and Etherscan), an A to F Safety Score and a Social Buzz score, which are heuristics, not financial advice. Every Monday at 10 AM UTC the community votes together. There is no public deployment while hosting is being migrated: run it from a clone with Bun and PostgreSQL (`bun install`, `bun run db:migrate`, `bun run dev`). Built on top of Open-Launch. All rights reserved.
+
+## For AI agents
+
+- MCP server (stdio, runs from a clone, needs `DATABASE_URL` pointing at a migrated PostgreSQL): `bun run mcp` (mcp/server.ts)
+  Tools: list_projects, get_project, search_projects, list_categories, get_platform_stats, get_top_voted, get_launch_availability, lookup_token, get_coin_detail, get_trending_tokens, search_pumpfun, get_dexscreener_pairs, list_users, list_sponsorships, get_leaderboard
+- Claude Code, from inside the clone: claude mcp add memescope-monday -- bun run mcp
+- Claude Code plugin marketplace: `.claude-plugin/marketplace.json` (plugin `memescope-monday`, skill `memescope-mcp`)
+
+## Docs
+
+- [README](https://github.com/nirholas/memescope-monday/blob/HEAD/README.md): features, setup, environment variables and FAQ
+- [Features](https://github.com/nirholas/memescope-monday/blob/HEAD/README.md#features)
+- [Quick Start](https://github.com/nirholas/memescope-monday/blob/HEAD/README.md#quick-start)
+- [Environment Variables](https://github.com/nirholas/memescope-monday/blob/HEAD/README.md#environment-variables)
+- [Tech Stack](https://github.com/nirholas/memescope-monday/blob/HEAD/README.md#tech-stack)
+- [How Coin Detail Pages Work](https://github.com/nirholas/memescope-monday/blob/HEAD/README.md#how-coin-detail-pages-work)
+- [Project Structure](https://github.com/nirholas/memescope-monday/blob/HEAD/README.md#project-structure)
+- [Scripts](https://github.com/nirholas/memescope-monday/blob/HEAD/README.md#scripts)
+- [Deployment](https://github.com/nirholas/memescope-monday/blob/HEAD/README.md#deployment)
+- [Does it have an MCP server?](https://github.com/nirholas/memescope-monday/blob/HEAD/README.md#does-it-have-an-mcp-server)
+- [FAQ](https://github.com/nirholas/memescope-monday/blob/HEAD/README.md#faq)
+- [MCP skill](https://github.com/nirholas/memescope-monday/blob/HEAD/plugins/memescope-monday/skills/memescope-mcp/SKILL.md): launching and querying the MCP server
+- [Documentation site](http://monday.directory/): getting started and examples (HTTP only for now)
+- [AGENTS.md](https://github.com/nirholas/memescope-monday/blob/HEAD/AGENTS.md): guidance for coding agents
+- [CLAUDE.md](https://github.com/nirholas/memescope-monday/blob/HEAD/CLAUDE.md): detailed operating rules for coding agents
+
+## Project
+
+- [Source](https://github.com/nirholas/memescope-monday)
+- [Issues](https://github.com/nirholas/memescope-monday/issues)
+- [Discussions](https://github.com/nirholas/memescope-monday/discussions)
+- [Changelog](https://github.com/nirholas/memescope-monday/blob/HEAD/CHANGELOG.md)
+- [Open-Launch](https://github.com/openlaunch-org/Open-Launch): the open-source launch platform this is built on
+- [All repositories by nirholas](https://github.com/nirholas/nirholas#readme)
