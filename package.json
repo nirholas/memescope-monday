@@ -129,7 +129,7 @@
     "remark-gfm": "^4.0.1",
     "remixicon": "^4.9.1",
     "remixicon-react": "^1.0.0",
-    "resend": "^4.8.0",
+    "resend": "^6.43.1",
     "sonner": "^2.0.8",
     "stripe": "^23.2.0",
     "tailwind-merge": "^3.7.3",
