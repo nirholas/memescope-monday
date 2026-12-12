@@ -152,7 +152,7 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "drizzle-kit": "^0.31.11",
-    "eslint": "^9.39.5",
+    "eslint": "^10.16.0",
     "eslint-config-next": "15.1.7",
     "prettier": "^3.10.2",
     "prettier-plugin-tailwindcss": "^0.8.1",
